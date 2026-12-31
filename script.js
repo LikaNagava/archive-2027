@@ -853,6 +853,8 @@
   const DANCE_MUSHROOM_GIF = './molly-gang-hestia.gif';
 
   const LOVE_CLICKS = 5;
+  const SPIN_CLICKS = 3;
+  const SPIN_WINDOW = 2000;
 
   const mushroom = {
     x: 0,
@@ -1158,7 +1160,7 @@
     requestAnimationFrame(mushroomLoop);
   }
 
-  mushroomSprite.addEventListener('click', (e) => {
+    mushroomSprite.addEventListener('click', (e) => {
     e.stopPropagation();
     ensureAudio();
     mushroomSound();
@@ -1166,15 +1168,33 @@
     if (finaleRunning) return;
 
     mushroom.clicks++;
-    unlockAchievement('main');
 
     const now = performance.now();
     mushroom.clickTimes.push(now);
-    mushroom.clickTimes = mushroom.clickTimes.filter((t) => now - t < 2500);
+    mushroom.clickTimes = mushroom.clickTimes.filter((t) => now - t < SPIN_WINDOW);
 
     spawnMushroomParticles(5);
     mushroomHop();
 
+    // 1. Быстрые 3 клика — крутимся на 360° (работает всегда)
+    if (mushroom.clickTimes.length >= SPIN_CLICKS) {
+      mushroom.clickTimes = [];
+
+      if (mushroom.called && !quest.loveDone) {
+        mushroom.loveClicks++;
+      }
+
+      mushroomSpin(1700);
+      mushroomSay(
+        pick(['Кручусь-верчусь!', 'Кручусь-верчусь буквально!', '360 градусов!']),
+        2200
+      );
+
+      if (mushroom.called && !quest.loveDone) updateQuest();
+      return;
+    }
+
+    // 2. Пока не позвали — напоминаем
     if (!mushroom.called) {
       mushroomSay(
         pick([
@@ -1186,6 +1206,7 @@
       return;
     }
 
+    // 3. Признание в любви после 5 кликов
     if (!quest.loveDone) {
       mushroom.loveClicks++;
 
@@ -1201,20 +1222,17 @@
         updateQuest();
         return;
       }
+
+      updateQuest();
     }
 
-    if (mushroom.clickTimes.length >= 5) {
-      mushroom.clickTimes = [];
-      mushroomSpin(1600);
-      mushroomSay('Кручусь-верчусь!', 2000);
-      return;
-    }
-
+    // 4. 12 кликов — синий грибок
     if (mushroom.clicks >= 12 && !mushroom.eggLaid) {
       mushroomDropSpore();
       return;
     }
 
+    // 5. Обычные реакции
     if (Math.random() < 0.22) {
       mushroomDance(rand(1600, 2400));
       mushroomSay(pick(['Танцую!', 'Шурх-шурх!', 'Дискотека!']), 2200);
