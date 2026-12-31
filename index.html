@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#04101f">
+  <title>С Новым 2027 годом! · Архив — творческая мастерская</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <canvas id="snow"></canvas>
+  <canvas id="fx"></canvas>
+
+  <header class="glass">
+    <a class="logo" href="#top">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 2.5v19"/>
+        <path d="M4 7.2l16 9.6"/>
+        <path d="M20 7.2 4 16.8"/>
+        <path d="M9.5 4 12 6.5 14.5 4"/>
+        <path d="M9.5 20 12 17.5 14.5 20"/>
+      </svg>
+      Архив<span>2027</span>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#quest">Квест</a></li>
+        <li><a href="#gifts">Карточки</a></li>
+        <li><a href="#tree">Елочка</a></li>
+        <li><a href="#wishes">Пожелание</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="music-toggle" id="musicToggle" aria-label="Включить или выключить музыку" title="Музыка">
+        <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V6l10-2v12"/>
+          <circle cx="6.5" cy="18" r="2.5"/>
+          <circle cx="16.5" cy="16" r="2.5"/>
+        </svg>
+        <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V6l10-2v12"/>
+          <circle cx="6.5" cy="18" r="2.5"/>
+          <circle cx="16.5" cy="16" r="2.5"/>
+          <path d="M3 3l18 18"/>
+        </svg>
+      </button>
+
+      <div class="search-box" id="searchBox">
+        <input type="text" class="glass-input" id="searchInput" placeholder="Поиск по сайту..." autocomplete="off" aria-label="Поиск по сайту">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="6"/>
+            <path d="M15.6 15.6 20 20"/>
+          </svg>
+        </span>
+        <div class="search-results-dropdown" id="searchDropdown"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero glass" id="top">
+      <div class="hero-content">
+        <span class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2.5v19"/>
+            <path d="M4 7.2l16 9.6"/>
+            <path d="M20 7.2 4 16.8"/>
+          </svg>
+          С 2027 годом!
+        </span>
+
+        <h1>С Новым<br><span class="accent">2027 годом!</span></h1>
+
+        <p class="hero-subline">Я рада, что вы подписаны на мой канал «Архив — творческая мастерская»</p>
+
+        <p>Этот сайт — для подписчиков и друзей. Гриб гуляет по странице, проверяет карточки и ждет, когда его позовут. А еще тут квест, елочка, пожелание и спрятанные шарики.</p>
+
+        <div class="hero-btns">
+          <a href="#gifts" class="btn-primary">Открыть карточки</a>
+          <button type="button" class="btn-secondary" id="callMushroomBtn">Позвать гриб</button>
+        </div>
+      </div>
+
+      <div class="countdown">
+        <div class="countdown-title">До 2027 года</div>
+        <div class="countdown-grid">
+          <div class="count-item"><span id="cdDays">00</span><small id="cdDaysL">дней</small></div>
+          <div class="count-item"><span id="cdHours">00</span><small id="cdHoursL">часов</small></div>
+          <div class="count-item"><span id="cdMin">00</span><small id="cdMinL">минут</small></div>
+          <div class="count-item"><span id="cdSec">00</span><small id="cdSecL">секунд</small></div>
+        </div>
+        <button class="hidden-ball ball-hero" type="button" aria-label="Спрятанный шарик"></button>
+      </div>
+
+    </section>
+    <section class="section" id="achievements">
+      <h2 class="section-title">
+        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5l1.7 6.3 6.3 1.7-6.3 1.7L12 19.5l-1.7-6.3L4 11.5l6.3-1.7L12 3.5Z"/>
+        </svg>
+        Секретные ачивки
+        <span class="section-sub">найди их все</span>
+      </h2>
+
+      <div class="glass panel achievements-panel">
+        <div class="achievements-grid" id="achievementsGrid"></div>
+        <div class="achievements-counter">Открыто: <span id="achCount">0 / 3</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="quest">
+      <h2 class="section-title">
+        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5l1.7 6.3 6.3 1.7-6.3 1.7L12 19.5l-1.7-6.3L4 11.5l6.3-1.7L12 3.5Z"/>
+        </svg>
+        Новогодний квест
+        <span class="section-sub">выполни все задания</span>
+      </h2>
+
+      <div class="glass panel quest-panel">
+        <button class="hidden-ball ball-quest" type="button" aria-label="Спрятанный шарик"></button>
+
+        <div class="quest-top">
+          <div class="quest-progress-label">Выполнено: <span id="questCount">0 / 5</span></div>
+          <div class="quest-bar">
+            <div class="quest-bar-fill" id="questBarFill"></div>
+          </div>
+        </div>
+
+        <div class="quest-hints" id="questHints"></div>
+
+        <ul class="quest-tasks" id="questTasks">
+          <li data-task="gifts">
+            <span class="task-check"></span>
+            <span class="task-label">Открыть все карточки</span>
+            <span class="task-count" id="taskGiftsCount">0/5</span>
+          </li>
+          <li data-task="tree">
+            <span class="task-check"></span>
+            <span class="task-label">Зажечь елку</span>
+            <span class="task-count" id="taskTreeCount">0/9</span>
+          </li>
+          <li data-task="balls">
+            <span class="task-check"></span>
+            <span class="task-label">Найти все шарики</span>
+            <span class="task-count" id="taskBallsCount">0/6</span>
+          </li>
+          <li data-task="wish">
+            <span class="task-check"></span>
+            <span class="task-label">Получить пожелание</span>
+          </li>
+          <li data-task="love">
+            <span class="task-check"></span>
+            <span class="task-label">Добиться признания гриба</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="gifts">
+      <h2 class="section-title">
+        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="9" width="17" height="11" rx="2"/>
+          <path d="M12 9v11"/>
+          <path d="M3.5 13h17"/>
+          <path d="M12 9c-1.8 0-3.5-.8-3.5-2.2S9.7 4 10.7 4c1.4 0 1.3 2.2 1.3 5Z"/>
+          <path d="M12 9c1.8 0 3.5-.8 3.5-2.2S14.3 4 13.3 4c-1.4 0-1.3 2.2-1.3 5Z"/>
+        </svg>
+        Карточки
+        <span class="section-sub">пожелания от секторов и любимых сайтов</span>
+      </h2>
+
+      <div class="gifts-grid" id="giftsGrid"></div>
+
+      <button class="hidden-ball ball-gifts" type="button" aria-label="Спрятанный шарик"></button>
+    </section>
+
+    <section class="section">
+      <div class="duo-grid">
+
+        <div class="duo-col" id="tree">
+          <h2 class="section-title">
+            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 7 10h3l-4 6h4l-3 5h10l-3-5h4l-4-6h3L12 3Z"/>
+            </svg>
+            Елочка
+            <span class="section-sub">зажги все шарики</span>
+          </h2>
+
+          <div class="glass panel tree-panel">
+            <div class="tree-wrap">
+              <svg id="treeSvg" viewBox="0 0 240 320" width="340" height="453" role="img" aria-label="Елочка">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c8f7f"/><stop offset="100%" stop-color="#175c55"/>
+                  </linearGradient>
+                  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#34a08e"/><stop offset="100%" stop-color="#1c6a61"/>
+                  </linearGradient>
+                  <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3fb2a0"/><stop offset="100%" stop-color="#21796e"/>
+                  </linearGradient>
+                </defs>
+
+                <rect x="108" y="270" width="24" height="40" rx="4" fill="#5b3a24"/>
+                <polygon points="120,30 72,120 168,120" fill="url(#g1)"/>
+                <polygon points="120,95 56,200 184,200" fill="url(#g2)"/>
+                <polygon points="120,170 40,270 200,270" fill="url(#g3)"/>
+                <polygon id="star" points="120,6 125,26 146,26 129,39 136,60 120,47 104,60 111,39 94,26 115,26" fill="#4c4a3a"/>
+
+                <circle class="ornament" cx="100" cy="82" r="11" fill="#7fdcff" style="color:#7fdcff"/>
+                <circle class="ornament" cx="140" cy="96" r="11" fill="#eaf6ff" style="color:#eaf6ff"/>
+                <circle class="ornament" cx="118" cy="128" r="11" fill="#4f86ff" style="color:#4f86ff"/>
+                <circle class="ornament" cx="84" cy="168" r="11" fill="#9db8ff" style="color:#9db8ff"/>
+                <circle class="ornament" cx="156" cy="174" r="11" fill="#5ac8fa" style="color:#5ac8fa"/>
+                <circle class="ornament" cx="116" cy="212" r="11" fill="#ffffff" style="color:#ffffff"/>
+                <circle class="ornament" cx="148" cy="238" r="11" fill="#6fa8ff" style="color:#6fa8ff"/>
+                <circle class="ornament" cx="70" cy="246" r="11" fill="#b6e3ff" style="color:#b6e3ff"/>
+                <circle class="ornament" cx="174" cy="252" r="11" fill="#8ccfff" style="color:#8ccfff"/>
+              </svg>
+              <button class="hidden-ball ball-tree" type="button" aria-label="Спрятанный шарик"></button>
+            </div>
+
+            <p class="tree-hint" id="treeHint">Нажми на все шарики</p>
+          </div>
+        </div>
+
+        <div class="duo-col" id="wishes">
+          <h2 class="section-title">
+            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.5l1.7 6.3 6.3 1.7-6.3 1.7L12 19.5l-1.7-6.3L4 11.5l6.3-1.7L12 3.5Z"/>
+            </svg>
+            Пожелание
+            <span class="section-sub">нажми на кнопку</span>
+          </h2>
+
+          <div class="glass panel wish-panel">
+            <button class="hidden-ball ball-wishes" type="button" aria-label="Спрятанный шарик"></button>
+
+            <button type="button" class="btn-primary" id="wishBtn">Получить пожелание</button>
+            <div class="wish-text" id="wishText"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Сделано с
+    <svg class="footer-heart" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.5-7.5 10.2-7.5 10.2Z" fill="currentColor"/>
+    </svg>
+    для подписчиков «Архив — творческая мастерская» · 2027
+
+    <button class="hidden-ball ball-footer" type="button" aria-label="Спрятанный шарик"></button>
+  </footer>
+
+  <div class="mushroom" id="mushroom">
+    <div class="mushroom-bubble" id="mushroomBubble" role="status"></div>
+    <button type="button" class="mushroom-sprite" id="mushroomSprite" aria-label="Гриб — нажми на меня">
+      <img class="mushroom-gif" src="./mushroom_icy_blue_sparkles_fixed.gif" alt="Гриб">
+    </button>
+  </div>
+
+  <div class="modal-overlay" id="eggModal" role="dialog" aria-modal="true" aria-labelledby="eggTitle">
+    <div class="glass modal-panel">
+      <button type="button" class="modal-close" id="eggModalClose" aria-label="Закрыть">×</button>
+      <div class="modal-egg">
+        <svg viewBox="0 0 64 72" width="84" height="94" aria-hidden="true">
+          <defs>
+            <linearGradient id="blueCapModal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b6e3ff"/>
+              <stop offset="45%" stop-color="#7fdcff"/>
+              <stop offset="100%" stop-color="#4f86ff"/>
+            </linearGradient>
+            <linearGradient id="blueStemModal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f4fbff"/>
+              <stop offset="100%" stop-color="#b6d8ff"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="66" rx="16" ry="4" fill="rgba(0,0,0,0.35)"/>
+          <path d="M24 38 h16 v14 c0 6-3 10-8 10 s-8-4-8-10 V38 Z" fill="url(#blueStemModal)" stroke="#dff4ff" stroke-width="1.8"/>
+          <path d="M8 38 C8 20 18 10 32 10 s24 10 24 28 c0 3-2 5-5 5 H13 c-3 0-5-2-5-5 Z" fill="url(#blueCapModal)" stroke="#eaf6ff" stroke-width="1.8"/>
+          <circle cx="22" cy="25" r="3.5" fill="#eaf6ff" opacity="0.9"/>
+          <circle cx="36" cy="19" r="2.5" fill="#eaf6ff" opacity="0.85"/>
+          <circle cx="44" cy="31" r="3" fill="#eaf6ff" opacity="0.9"/>
+          <circle cx="17" cy="35" r="2" fill="#eaf6ff" opacity="0.8"/>
+          <path d="M18 24 c2-5 6-8 11-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+      </div>
+      <h3 id="eggTitle">Синий гриб</h3>
+      <p>Ты нашел секретный синий гриб.</p>
+      <p class="modal-letter">Спасибо, что ты с «Архивом — творческой мастерской». Пусть 2027 год будет вдохновляющим и творческим!</p>
+      <button type="button" class="btn-primary" id="eggModalOk">Спасибо</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="CRYSTAL.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
